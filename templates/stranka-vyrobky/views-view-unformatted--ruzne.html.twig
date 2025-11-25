@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% set base_url = render_var(url('<front>'))  %}
+{% set url = base_url|trim('/', 'right') %}
+
+{% if title %}
+	<h3>{{ title }}</h3>
+{% endif %}
+{% for row in rows %}
+	{%
+    set row_classes = [
+      default_row_class ? 'views-row',
+			'col',
+			'mb-4',
+    ]
+  %}
+	<div{{row.attributes.addClass(row_classes)}}>
+<a class="d-block position-relative" href="{{ base_path }}{{ row.content['#node'].path[0].value['alias']}}">
+
+{% if row.content['#node'].field_prodano.value == 1 %}
+	<span class="badge text-bg-warning position-absolute prodano">Prodáno</span>
+	{% endif %}
+
+	{% if row.content['#node'].field_prodano.value == 0 and row.content['#node'].field_cena.value != '' %}
+		<span class="badge text-bg-warning position-absolute prodano">{{ row.content['#node'].field_cena.value }}</span>
+	{% endif %}
+	
+	<img class="img-fluid produkty-img" src="{{ file_url(row.content['#node'].field_fotka_vyrobku.entity.field_media_image.entity.uri.value|image_style('large')) }}" alt="{{ row.content['#node'].field_fotka_vyrobku.entity.field_media_image.alt }}" width="{{ row.content['#node'].field_fotka_vyrobku.entity.field_media_image.width }}" height="{{ row.content['#node'].field_fotka_vyrobku.entity.field_media_image.height }}">
+	<h2 class="text-center text-secondary mt-1 mb-0">{{ row.content['#node'].title.value }}</h2>
+	</a>
+		{# {{- row.content -}} #}
+	</div>
+{% endfor %}

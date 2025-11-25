@@ -1,0 +1,55 @@
+.produkt-slider {
+  &.glide--swipeable {
+    cursor: default !important;
+  }
+}
+
+.dalsi-fotky-produktu {
+  .glide__slide {
+    cursor: pointer;
+    transition: transform .2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.popis-produktu {
+  h3 {
+    margin-top: 4rem;
+  }
+}
+
+.glide__arrows {
+  @media (max-width: 991.98px) {
+    display: flex;
+    //justify-content: center;
+    column-gap: 2rem;
+  }
+
+}
+
+.glide__arrow--left,
+.glide__arrow--right {
+  @media (max-width: 991.98px) {
+    position: relative;
+    left: auto;
+    bottom: -2rem;
+    top: auto;
+    right: auto;
+  }
+
+}
+
+.blok-kdo-vyrobil {
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.video {
+  width: 252px;
+  height: 450px;
+  object-fit: contain;
+}

@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming.
+ */
+
+/**
+ * Implements hook_preprocess_image_widget().
+ */
+function eliska_preprocess_image_widget(array &$variables): void
+{
+  $data = &$variables['data'];
+
+  // This prevents image widget templates from rendering preview container HTML
+  // to users that do not have permission to access these previews.
+  // @todo revisit in https://drupal.org/node/953034
+  // @todo revisit in https://drupal.org/node/3114318
+  if (isset($data['preview']['#access']) && $data['preview']['#access'] === FALSE) {
+    unset($data['preview']);
+  }
+}
+
+function eliska_preprocess(&$variables)
+{
+  $variables['base_path'] = substr(base_path(), 0, -1);
+}
+/***
+ * Odstraní text z vyhledávacího tlačítka
+ */
+function eliska_form_search_block_form_alter(&$form, &$form_state)
+{
+  $form['actions']['submit']['#value'] = '';
+  $form['actions']['submit']['#attributes']['class'][] = 'search-button';
+  $form['actions']['submit']['#attributes']['title'] = 'Prohledat stránky';
+}
+

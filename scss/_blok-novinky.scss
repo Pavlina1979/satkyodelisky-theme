@@ -1,0 +1,115 @@
+@use 'variables' as var;
+
+.novinky-foto {
+  flex: 0 0 200px;
+
+  img {
+    height: 250px;
+    object-fit: cover;
+
+    @media (min-width: 768px) {
+      width: 200px;
+    }
+  }
+}
+
+.glide__arrow {
+  top: auto;
+  bottom: -4rem;
+
+  @media (min-width: 992px) {
+    top: 50%;
+    bottom: auto;
+  }
+}
+
+
+.glide__arrow--left,
+.glide__arrow--right {
+  box-shadow: none;
+  width: 30px;
+  height: 40px;
+  border: none;
+}
+
+.glide__arrow--left {
+  @media (min-width: 992px) {
+    left: -3rem !important;
+  }
+}
+
+.glide__arrow--right {
+  @media (min-width: 992px) {
+    right: -3rem !important;
+  }
+}
+
+.glide__arrow--left::after {
+  position: absolute;
+  content: '';
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-right: 30px solid var.$primary;
+  border-bottom: 20px solid transparent;
+}
+
+.glide__arrow--right::after {
+  position: absolute;
+  content: '';
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-left: 30px solid var.$primary;
+  border-bottom: 20px solid transparent;
+}
+
+.glide__slide {
+  background-color: white;
+  height: auto;
+}
+
+.block-simplenews {
+  label {
+    display: none;
+  }
+
+  input {
+    width: 100% !important;
+  }
+
+  input[type=submit] {
+    width: auto !important;
+  }
+
+  .form-item-message {
+    display: none;
+  }
+
+  .form-item {
+    max-width: 400px;
+  }
+
+  .btn {
+    @media (min-width: 992px) {
+      position: absolute;
+      left: 399px;
+      top: 18px;
+      border-top-left-radius: 0 !important;
+      border-bottom-left-radius: 0 !important;
+      padding-top: 3px;
+      padding-bottom: 4px;
+    }
+  }
+}
+
+/* odstraní text pod input políčkem v bloku pro newslettery */
+.description {
+  display: none !important;
+}

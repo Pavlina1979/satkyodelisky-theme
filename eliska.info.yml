@@ -1,0 +1,38 @@
+name: eliska
+type: theme
+'base theme': stable9
+version: 1.0.0
+libraries:
+  - eliska/global-styling
+  - eliska/global-scripts
+  - eliska/base
+  - eliska/messages
+  - core/normalize
+libraries-extend:
+  user/drupal.user:
+    - eliska/user
+  core/drupal.dropbutton:
+    - eliska/dropbutton
+  core/drupal.dialog:
+    - eliska/dialog
+  file/drupal.file:
+    - eliska/file
+  core/drupal.progress:
+    - eliska/progress
+description: ''
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.1.1'
+
+regions:
+  header: 'Hlavička'
+  primary_menu: 'Primární menu'
+  breadcrumb: 'Drobečková navigace'
+  highlighted: 'Zvýrazněné'
+  help: 'Nápověda'
+  content: 'Hlavní obsah'
+  slider_novinky: 'Slider novinky'
+  newsletter: 'Newsletter'
+  kontaktni_formular: 'Kontaktní formulář'
+  footer: 'Patička'
+  footer_bottom: 'Spodní patička'
+  hidden: 'Skrytá část'

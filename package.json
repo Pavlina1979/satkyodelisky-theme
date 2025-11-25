@@ -1,0 +1,26 @@
+{
+  "name": "eliska_satky",
+  "version": "1.0.0",
+  "description": "Theme for Drupal site",
+  "keywords": [
+    "drupal",
+    "PHP",
+    "Twig"
+  ],
+  "license": "ISC",
+  "author": "Pavlina",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev:css": "sass --watch --style compressed scss/styles.scss css/styly.min.css"
+  },
+  "dependencies": {
+    "@glidejs/glide": "^3.7.1",
+    "baguettebox.js": "^1.12.0",
+    "bootstrap": "^5.3.3",
+    "masonry-layout": "^4.2.2"
+  },
+  "devDependencies": {
+    "sass": "^1.83.1"
+  }
+}

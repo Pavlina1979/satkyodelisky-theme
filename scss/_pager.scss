@@ -1,0 +1,62 @@
+@use 'variables' as var;
+
+.pager__item {
+  padding: 0;
+}
+
+.page-link {
+  border: none;
+  color: #7f7f7f;
+}
+
+.is-active {
+  .page-link {
+    color: var.$primary;
+  }
+}
+
+.page-item:last-child .page-link {
+  border-radius: 0;
+}
+
+.pager__item--previous,
+.pager__item--next {
+  position: relative;
+
+  .page-link {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+}
+
+.pager-left,
+.pager-right {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    width: 0;
+    height: 0;
+  }
+}
+
+.pager-left {
+  &::after {
+    left: -15px;
+    border-top: 18px solid transparent;
+    border-right: 30px solid var.$primary;
+    border-bottom: 18px solid transparent;
+  }
+}
+
+.pager-right {
+  &::after {
+    right: -15px;
+    border-top: 18px solid transparent;
+    border-left: 30px solid var.$primary;
+    border-bottom: 18px solid transparent;
+  }
+}

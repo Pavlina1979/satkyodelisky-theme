@@ -1,0 +1,41 @@
+.footer-bottom .odkaz-stranky {
+  display: flex;
+  column-gap: 2.8rem;
+  margin-top: 1rem;
+
+  @media (min-width: 768px) {
+    margin-top: 0;
+  }
+}
+
+.menu--footer {
+  h2 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.125rem;
+  }
+}
+
+.menu-paticka a,
+.footer-bottom a {
+  color: white;
+}
+
+.menu-paticka {
+  margin-left: 0 !important;
+  margin-bottom: 0;
+
+  .menu-item--active-trail a {
+    font-weight: 700;
+    color: white !important;
+  }
+}
+
+.region-footer-bottom {
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.stranky-datum>div:last-child {
+  display: inline-block !important;
+}

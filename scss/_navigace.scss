@@ -1,0 +1,114 @@
+@use 'variables' as var;
+
+.header {
+	z-index: 2;
+	.container {
+		position: relative;
+	}
+}
+.dropdown-toggle {
+	display: flex;
+	align-items: center;
+}
+.dropdown-toggle::after {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+	border: none;
+    content: "";
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    transition: transform .2s ease-in-out;
+}
+.dropdown-toggle.show::after {
+	transform: rotate(-180deg);
+}
+
+
+.nav-link {
+	transition: none;
+	position: relative;
+	&:hover {
+		color: var.$primary !important;
+	}
+}
+
+.nav-link.is-active {
+	color: var.$primary !important;
+	font-weight: 700;
+}
+
+.navbar-toggler {
+	border:none;
+}
+.navbar-nav .nav-link {
+	color: var.$secondary;
+}
+
+
+.navIcon {
+	position: relative;
+	margin-top: 16px;
+
+	&, &::before, &::after {
+		display: inline-block;
+		width: 40px;
+		height: 4px;
+		background-color: var.$primary;
+	}
+	
+	&::before {
+		top: -.8rem;
+	}
+	
+	&::before, &::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		transition: all .2s ease;
+	}
+	&::after {
+		bottom: -.8rem;
+	}
+	&::before, &::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		transition: all .2s ease;
+	}
+	
+	&.aktivni_ikona {
+		background-color: transparent;
+	}
+	&.aktivni_ikona::before {
+		top: 0;
+		transform: rotate(135deg);
+	}
+	&.aktivni_ikona::after {
+		top: 0;
+		transform: rotate(-135deg);
+	}
+}
+
+
+.search-submit {
+	color: black;
+	transition: all .15s ease-in-out;
+	&:hover {
+		color: black;
+		transform: scale(1.4);
+	}
+	&:focus {
+		box-shadow: 0 0 0 .25rem rgba(255,255,255,.8);
+	}
+}
+
+.form-control:focus {
+	box-shadow: 0 0 0 .25rem rgba(255,255,255,.8);
+}
+.dropdown-item {
+	&:hover {
+		color: white;
+	}
+}

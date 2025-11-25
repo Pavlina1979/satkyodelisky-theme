@@ -1,0 +1,259 @@
+{#
+/**
+* @file
+* Theme override to display a node.
+*
+* Available variables:
+* - node: The node entity with limited access to object properties and methods.
+* Only method names starting with "get", "has", or "is" and a few common
+* methods such as "id", "label", and "bundle" are available. For example:
+* - node.getCreatedTime() will return the node creation timestamp.
+* - node.hasField('field_example') returns TRUE if the node bundle includes
+* field_example. (This does not indicate the presence of a value in this
+* field.)
+* - node.isPublished() will return whether the node is published or not.
+* Calling other methods, such as node.delete(), will result in an exception.
+* See \Drupal\node\Entity\Node for a full list of public properties and
+* methods for the node object.
+* - label: (optional) The title of the node.
+* - content: All node items. Use {{ content }} to print them all,
+* or print a subset such as {{ content.field_example }}. Use
+* {{ content|without('field_example') }} to temporarily suppress the printing
+* of a given child element.
+* - author_picture: The node author user entity, rendered using the "compact"
+* view mode.
+* - date: (optional) Themed creation date field.
+* - author_name: (optional) Themed author name field.
+* - url: Direct URL of the current node.
+* - display_submitted: Whether submission information should be displayed.
+* - attributes: HTML attributes for the containing element.
+* The attributes.class element may contain one or more of the following
+* classes:
+* - node: The current template type (also known as a "theming hook").
+* - node--type-[type]: The current node type. For example, if the node is an
+* "Article" it would result in "node--type-article". Note that the machine
+* name will often be in a short form of the human readable label.
+* - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+* teaser would result in: "node--view-mode-teaser", and
+* full: "node--view-mode-full".
+* The following are controlled through the node publishing options.
+* - node--promoted: Appears on nodes promoted to the front page.
+* - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+* teaser listings.
+* - node--unpublished: Appears on unpublished nodes visible only to site
+* admins.
+* - title_attributes: Same as attributes, except applied to the main title
+* tag that appears in the template.
+* - content_attributes: Same as attributes, except applied to the main
+* content tag that appears in the template.
+* - author_attributes: Same as attributes, except applied to the author of
+* the node tag that appears in the template.
+* - title_prefix: Additional output populated by modules, intended to be
+* displayed in front of the main title tag that appears in the template.
+* - title_suffix: Additional output populated by modules, intended to be
+* displayed after the main title tag that appears in the template.
+* - view_mode: View mode; for example, "teaser" or "full".
+* - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+* - page: Flag for the full page state. Will be true if view_mode is 'full'.
+*
+* @see template_preprocess_node()
+*
+*/
+#}
+{%
+set classes = [
+'node',
+'node--type-' ~ node.bundle|clean_class,
+node.isPromoted() ? 'node--promoted',
+node.isSticky() ? 'node--sticky',
+not node.isPublished() ? 'node--unpublished',
+view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+]
+%}
+{% set break = false %}
+{{ attach_library('eliska/node') }}
+<div class="container">
+  <article{{ attributes.addClass(classes) }}>
+    {{ title_prefix }}
+    {% if label and not page %}
+    <h2{{ title_attributes }}>
+      <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+      </h2>
+      {% endif %}
+      {{ title_suffix }}
+
+      {% if display_submitted %}
+      <footer class="node__meta">
+        {{ author_picture }}
+        <div{{ author_attributes.addClass('node__submitted') }}>
+          {% trans %}Submitted by {{ author_name }} on {{ date }}{% endtrans %}
+          {{ metadata }}
+</div>
+</footer>
+{% endif %}
+
+<div{{ content_attributes.addClass('node__content') }}>
+
+  <div class="row mb-5 justify-content-between">
+
+    <div class="col-lg-6 col-12 mb-5 mb-lg-0">
+
+
+      {# <a id="big-img-lightbox" class="d-block"
+        href="{{ file_url(content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.entity.uri.value) }}"
+        data-caption="{{ content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.alt }}">
+        <img id="big-img" class="img-fluid"
+          src="{{ file_url(content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.entity.uri.value) }}"
+          alt="{{ content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.alt }}"
+          width="{{ content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.width }}"
+          height="{{ content.field_fotka_vyrobku['#object'].field_fotka_vyrobku[0].entity.field_media_image.height }}">
+      </a> #}
+      <div class="gallery">
+
+      {% for fotka in content.field_fotka_vyrobku['#object'].field_fotka_vyrobku %}
+      {% if loop.first %}
+      <a id="big-img-lightbox" class="d-block" href="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}"
+                data-caption="{{ fotka.entity.field_media_image.alt }}">
+        <img id="big-img" class="img-fluid"
+                  src="{{ file_url(fotka.entity.field_media_image.entity.uri.value|image_style('wide')) }}"
+                  alt="{{ fotka.entity.field_media_image.alt }}" width="{{ fotka.entity.field_media_image.width }}"
+                  height="{{ fotka.entity.field_media_image.height }}"
+                  data-originalPath="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}">
+                </a>
+      {% else %}
+      <a class="d-none" href="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}"
+                data-caption="{{ fotka.entity.field_media_image.alt }}">
+        <img class="img-fluid"
+                  src="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}"
+                  alt="{{ fotka.entity.field_media_image.alt }}" width="{{ fotka.entity.field_media_image.width }}"
+                  height="{{ fotka.entity.field_media_image.height }}"
+                  data-originalPath="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}">
+                </a>
+      {% endif %}
+      {% endfor %}
+      </div>
+
+      {% if content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length > 1 and content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length <= 3 %}
+      <div class="row dalsi-fotky-produktu overflow-hidden mt-4 gallery2">
+      
+        {% for fotka in content.field_fotka_vyrobku['#object'].field_fotka_vyrobku %}
+       
+        <div class="col-4 glide__slide">
+        <a href="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}"
+                data-caption="{{ fotka.entity.field_media_image.alt }}">
+        <img class="img-fluid slider-product-image"
+                  src="{{ file_url(fotka.entity.field_media_image.entity.uri.value|image_style('large')) }}"
+                  alt="{{ fotka.entity.field_media_image.alt }}" width="{{ fotka.entity.field_media_image.width }}"
+                  height="{{ fotka.entity.field_media_image.height }}"
+                  data-originalPath="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}">
+                </a>
+        </div>
+  
+        {% endfor %}
+      </div>
+      {% elseif content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length > 3 %}
+      <div class="glide produkt-slider mt-4 gallery2">
+        <div class="glide__track" data-glide-el="track">
+          <ul class="view-content glide__slides dalsi-fotky-produktu align-items-center">
+
+            {% for fotka in content.field_fotka_vyrobku['#object'].field_fotka_vyrobku %}
+
+
+            <li class="glide__slide">
+              <a href="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}"
+                data-caption="{{ fotka.entity.field_media_image.alt }}">
+                <img class="img-fluid slider-product-image"
+                  src="{{ file_url(fotka.entity.field_media_image.entity.uri.value|image_style('large')) }}"
+                  alt="{{ fotka.entity.field_media_image.alt }}" width="{{ fotka.entity.field_media_image.width }}"
+                  height="{{ fotka.entity.field_media_image.height }}"
+                  data-originalPath="{{ file_url(fotka.entity.field_media_image.entity.uri.value) }}">
+                </a>
+            </li>
+
+
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="glide__arrows" data-glide-el="controls">
+          <button class="glide__arrow glide__arrow--left" data-glide-dir="<"></button>
+          <button class="glide__arrow glide__arrow--right" data-glide-dir=">"></button>
+        </div>
+      </div>
+    {% endif %}
+
+
+    </div>
+
+    <div class="col-lg-5 col-12 popis-produktu">
+    {% if content.field_prodano['#items'].value == 1 %}
+      <p><strong>PRODÁNO</strong></p>
+    {% endif %}
+    
+
+    
+    {{ content.body }}
+
+{% if content.field_video['#items'].entity.field_media_video_file.entity.uri %}
+  <h3 class="mt-4 mb-3">Jak se používá pyžamožrout:</h3>
+  <video class="video" width="450" controls>
+  <source src="{{ file_url(content.field_video['#items'].entity.field_media_video_file.entity.uri.value) }}" type="video/mp4">
+  Your browser does not support HTML video.
+  </video>
+{% endif %}
+
+    {{ drupal_entity('block', 'eliska_sitovkypopis') }}
+     {{ drupal_entity('block', 'eliska_informaceoudrzbe') }}
+    </div>
+
+
+
+  </div>
+
+  {# { content.field_fotka_vyrobku } #}
+
+  </div>
+
+  </article>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+
+      /*{% if content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length > 1 %}
+        const mainContent = document.querySelector('.node--type-hackovany-vyrobek');
+        const bigImage = document.getElementById('big-img');
+        const bigImageLightbox = document.getElementById('big-img-lightbox');
+        const containingElement = document.querySelector('.dalsi-fotky-produktu');
+
+        mainContent.addEventListener('click', function( event ){
+            if( containingElement.contains( event.target ) ){
+                bigImage.src = event.target.getAttribute('data-originalPath');
+                bigImageLightbox.href = event.target.getAttribute('data-originalPath');
+                bigImageLightbox.setAttribute('data-caption', event.target.getAttribute('alt'))
+                baguetteBox.run('.gallery');
+            }
+        });
+      {% endif %}*/
+     
+      baguetteBox.run('.gallery');      
+      baguetteBox.run('.gallery2');
+
+      {% if content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length > 3 %}
+        new Glide('.glide', {
+          type: 'carousel',
+          focusAt: 0,
+          keyboard: false,
+          perView: 3,
+          gap: 30,
+          rewind: true
+        }).mount()
+      {% endif %}
+
+
+    });
+
+  </script>
+
+  {{ attach_library('eliska/lightbox') }}
+  {% if content.field_fotka_vyrobku['#object'].field_fotka_vyrobku|length > 3 %}
+    {{ attach_library('eliska/glidejs') }}
+  {% endif %}
